@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>List View Column Search - Odoo 18 Module by Golu Prajapati</title>
+</head>
+<body>
+
+<section class="oe_container py-4" style="font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #212529;">
+    <div class="container">
+
+        <!-- Hero Section -->
+        <div class="row align-items-center mb-4 p-4 rounded-3 shadow-sm"
+             style="background-color: #26192c; color: #ffffff; border-radius: 12px;">
+            <div class="col-lg-8 mb-3 mb-lg-0">
+                <span class="badge rounded-pill px-3 py-2 mb-3"
+                      style="background-color: #017e84; color: #ffffff; font-size: 13px; letter-spacing: 0.4px;">
+                    Odoo 18.0 Community &amp; Enterprise
+                </span>
+                <h1 class="fw-bold mb-2" style="font-size: 34px; color: #ffffff;">
+                    List View Column Search
+                </h1>
+                <p class="mb-3" style="font-size: 16px; color: #e2dce1; line-height: 1.6;">
+                    Add an instant, type-aware inline search bar directly beneath every column header across all Odoo 18 list views — with full two-way synchronization to Odoo's native SearchBar facets.
+                </p>
+                <div class="d-flex flex-wrap gap-3 align-items-center mt-3">
+                    <span class="px-3 py-2 rounded"
+                          style="background-color: #017e84; color: #ffffff; font-weight: 700; font-size: 18px;">
+                        $40 USD
+                    </span>
+                    <span class="px-3 py-2 rounded"
+                          style="background-color: #3e2a47; color: #ffffff; font-size: 14px;">
+                        Author &amp; Company: <strong>Golu Prajapati</strong>
+                    </span>
+                    <span class="px-3 py-2 rounded"
+                          style="background-color: #3e2a47; color: #ffffff; font-size: 14px;">
+                        License: <strong>OPL-1</strong>
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <img src="banner.png"
+                     alt="List View Column Search Banner"
+                     class="img-fluid rounded shadow"
+                     style="border: 2px solid #5a3a52; border-radius: 10px;"/>
+            </div>
+        </div>
+
+        <!-- Short Animated Demo Video Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="p-4 rounded-3 border bg-white shadow-sm" style="border-radius: 12px;">
+                    <div class="text-center mb-3">
+                        <span class="badge mb-2 px-3 py-1"
+                              style="background-color: #efe9ee; color: #714b67; font-size: 12px; font-weight: 700;">
+                            SHORT DEMO PREVIEW
+                        </span>
+                        <h2 class="fw-bold mb-1" style="color: #714b67; font-size: 26px;">
+                            Watch Column Search in Action
+                        </h2>
+                        <p class="text-muted mb-0" style="font-size: 14px;">
+                            Live filtering by Customer, Status dropdown, Numeric range (3000..5000), single-column clear, and Clear All with automatic SearchBar synchronization.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <img src="demo.gif"
+                             alt="Short Animated Walkthrough of List View Column Search"
+                             class="img-fluid rounded border shadow-sm"
+                             style="max-width: 100%; border-radius: 10px;"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Features -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold" style="color: #714b67; font-size: 26px;">
+                    Key Features
+                </h2>
+                <p class="text-muted" style="font-size: 15px;">
+                    Zero configuration required — install once and search every list view across your entire Odoo database.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="h-100 p-4 rounded-3 border bg-light" style="border-radius: 10px;">
+                    <h4 class="fw-bold mb-2" style="color: #714b67; font-size: 17px;">
+                        Works Across All Odoo Modules
+                    </h4>
+                    <p class="mb-0 text-muted" style="font-size: 14px; line-height: 1.6;">
+                        Automatically applies to Sales, Purchase, Accounting, Inventory, Contacts, HR, and any custom module list view (including views with primary template inheritance). Safely skips inline Form sublists (One2many / Many2many) and non-stored unsearchable fields.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="h-100 p-4 rounded-3 border bg-light" style="border-radius: 10px;">
+                    <h4 class="fw-bold mb-2" style="color: #714b67; font-size: 17px;">
+                        Smart Field-Type Controls
+                    </h4>
+                    <p class="mb-0 text-muted" style="font-size: 14px; line-height: 1.6;">
+                        Renders the best input control for every column automatically: text search for Char/Relational fields, dropdowns for Selection &amp; Boolean, native Date pickers (with UTC conversion for Datetime), and operator/range parsing for numbers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="h-100 p-4 rounded-3 border bg-light" style="border-radius: 10px;">
+                    <h4 class="fw-bold mb-2" style="color: #714b67; font-size: 17px;">
+                        Two-Way SearchBar Sync
+                    </h4>
+                    <p class="mb-0 text-muted" style="font-size: 14px; line-height: 1.6;">
+                        Every column search adds a native facet in Odoo's SearchBar so pagination, grouping, aggregates, and exports stay accurate. Clearing a filter in the column header automatically removes it from the main SearchBar, and vice versa.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supported Field Types Table -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="p-4 rounded-3 border bg-white shadow-sm" style="border-radius: 12px;">
+                    <h3 class="fw-bold mb-3" style="color: #714b67; font-size: 22px;">
+                        Supported Field Types &amp; Search Syntax
+                    </h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped mb-0" style="font-size: 14px;">
+                            <thead style="background-color: #714b67; color: #ffffff;">
+                                <tr>
+                                    <th style="padding: 10px;">Odoo Field Type</th>
+                                    <th style="padding: 10px;">Search Widget</th>
+                                    <th style="padding: 10px;">Supported Query &amp; Examples</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 10px;"><strong>Char, Text, HTML, Many2one, Many2many, One2many, Reference</strong></td>
+                                    <td style="padding: 10px;">Debounced Text Input (400ms)</td>
+                                    <td style="padding: 10px;">Case-insensitive substring match (<code>ilike</code>), e.g. <code>Azure</code></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px;"><strong>Integer, Float, Monetary</strong></td>
+                                    <td style="padding: 10px;">Expression Input</td>
+                                    <td style="padding: 10px;">Exact (<code>42</code>), comparisons (<code>&gt; 100</code>, <code>&gt;= 50</code>, <code>&lt; 500</code>, <code>&lt;= 250</code>, <code>!= 0</code>), inclusive ranges (<code>100..500</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px;"><strong>Selection</strong></td>
+                                    <td style="padding: 10px;">Native Dropdown</td>
+                                    <td style="padding: 10px;">Populated automatically from the field's selection values + <em>All</em></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px;"><strong>Boolean</strong></td>
+                                    <td style="padding: 10px;">Native Dropdown</td>
+                                    <td style="padding: 10px;"><em>All</em> / <em>Yes</em> / <em>No</em></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px;"><strong>Date &amp; Datetime</strong></td>
+                                    <td style="padding: 10px;">Native Date Picker</td>
+                                    <td style="padding: 10px;">Exact date match for <code>Date</code>; automatic local-to-UTC full-day range for <code>Datetime</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screenshots Section -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold" style="color: #714b67; font-size: 26px;">
+                    Screenshots
+                </h2>
+                <p class="text-muted" style="font-size: 15px;">
+                    Cleanly integrated into Odoo 18's sticky table header in both Light and Dark themes.
+                </p>
+            </div>
+
+            <div class="col-12 mb-4">
+                <div class="p-3 rounded-3 border bg-white shadow-sm" style="border-radius: 10px;">
+                    <h5 class="fw-bold mb-2" style="color: #714b67;">
+                        1. Inline Search Section Under Every Column Header
+                    </h5>
+                    <img src="screenshot_1_list_search.png"
+                         alt="Inline Search Section Under Every List View Column"
+                         class="img-fluid rounded border"
+                         style="width: 100%; border-radius: 8px;"/>
+                </div>
+            </div>
+
+            <div class="col-12 mb-4">
+                <div class="p-3 rounded-3 border bg-white shadow-sm" style="border-radius: 10px;">
+                    <h5 class="fw-bold mb-2" style="color: #714b67;">
+                        2. Smart Controls for Text, Numbers, Ranges, Dates, Selection &amp; Boolean
+                    </h5>
+                    <img src="screenshot_2_field_types.png"
+                         alt="Smart Field Type Controls and Numeric Ranges"
+                         class="img-fluid rounded border"
+                         style="width: 100%; border-radius: 8px;"/>
+                </div>
+            </div>
+
+            <div class="col-12 mb-4">
+                <div class="p-3 rounded-3 border bg-white shadow-sm" style="border-radius: 10px;">
+                    <h5 class="fw-bold mb-2" style="color: #714b67;">
+                        3. Two-Way Synchronization With Main SearchBar Facets
+                    </h5>
+                    <img src="screenshot_3_search_sync.png"
+                         alt="Two-Way SearchBar Synchronization"
+                         class="img-fluid rounded border"
+                         style="width: 100%; border-radius: 8px;"/>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keyboard Shortcuts & Usage -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-3">
+                <div class="h-100 p-4 rounded-3 border bg-white shadow-sm" style="border-radius: 10px;">
+                    <h4 class="fw-bold mb-3" style="color: #714b67; font-size: 18px;">
+                        Keyboard Shortcuts &amp; Quick Actions
+                    </h4>
+                    <ul class="mb-0" style="font-size: 14px; line-height: 1.8; color: #495057;">
+                        <li><strong>Type in any text/number box:</strong> Automatically searches after 400ms debounce.</li>
+                        <li><strong>Enter:</strong> Apply the typed column filter immediately without waiting.</li>
+                        <li><strong>Escape:</strong> Clear the focused column filter and remove its facet from the SearchBar.</li>
+                        <li><strong>Per-column &times; button:</strong> Clear that specific column filter in one click.</li>
+                        <li><strong>Clear All button:</strong> Reset all active column filters simultaneously in a single request.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="h-100 p-4 rounded-3 border bg-white shadow-sm" style="border-radius: 10px;">
+                    <h4 class="fw-bold mb-3" style="color: #714b67; font-size: 18px;">
+                        Technical Details
+                    </h4>
+                    <ul class="mb-0" style="font-size: 14px; line-height: 1.8; color: #495057;">
+                        <li><strong>Odoo Version:</strong> 18.0 (OWL 2 frontend architecture)</li>
+                        <li><strong>Dependencies:</strong> Only core <code>web</code> module</li>
+                        <li><strong>Database Footprint:</strong> Zero database schema changes; instant install &amp; uninstall</li>
+                        <li><strong>Print Friendly:</strong> Search row is automatically hidden when printing list views (<code>d-print-none</code>)</li>
+                        <li><strong>Theme Support:</strong> Adapts to Odoo 18 Light and Dark modes via CSS variables</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Author & Support Footer -->
+        <div class="row">
+            <div class="col-12">
+                <div class="p-4 rounded-3 text-center"
+                     style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 12px;">
+                    <h3 class="fw-bold mb-2" style="color: #714b67; font-size: 22px;">
+                        Developed &amp; Supported by Golu Prajapati
+                    </h3>
+                    <p class="text-muted mb-2" style="font-size: 14px;">
+                        <strong>Author:</strong> Golu Prajapati &nbsp;|&nbsp;
+                        <strong>Company:</strong> Golu Prajapati &nbsp;|&nbsp;
+                        <strong>Price:</strong> $40 USD &nbsp;|&nbsp;
+                        <strong>License:</strong> OPL-1
+                    </p>
+                    <p class="text-muted mb-0" style="font-size: 13px;">
+                        Includes full source code and dedicated support for Odoo 18 deployments.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
