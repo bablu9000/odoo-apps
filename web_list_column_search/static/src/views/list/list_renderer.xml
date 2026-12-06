@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="web_list_column_search.ListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="extension" owl="1">
+        <xpath expr="//table/thead" position="inside">
+            <tr t-if="isColumnSearchEnabled"
+                class="o_list_column_search_row d-print-none"
+                t-on-click.stop="() => {}">
+                <td t-if="hasSelectors"
+                    class="o_list_column_search_cell o_list_column_search_selector text-center align-middle">
+                    <button t-if="hasActiveColumnFilters"
+                            type="button"
+                            class="btn btn-link btn-sm p-0 text-muted o_list_column_search_clear_all"
+                            title="Clear all column searches"
+                            aria-label="Clear all column searches"
+                            t-on-click.stop="onClearAllColumnSearches">
+                        <i class="fa fa-times-circle" aria-hidden="true"/>
+                    </button>
+                    <i t-else="" class="fa fa-search text-muted o_list_column_search_icon" aria-hidden="true"/>
+                </td>
+
+                <t t-foreach="columns" t-as="column" t-key="column.id">
+                    <td class="o_list_column_search_cell align-middle"
+                        t-att-data-name="column.name">
+                        <t t-set="searchType" t-value="getColumnSearchType(column)"/>
+                        <t t-if="searchType === 'selection'">
+                            <select class="o_input form-select form-select-sm o_list_column_search_select"
+                                    t-att-value="getColumnSearchValue(column)"
+                                    t-att-aria-label="column.label or column.name"
+                                    t-on-change="(ev) => this.onColumnSearchChange(column, ev)"
+                                    t-on-keydown.stop="() => {}">
+                                <option value="" t-att-selected="!getColumnSearchValue(column)">All</option>
+                                <t t-foreach="getSelectionOptions(column)" t-as="opt" t-key="opt[0]">
+                                    <option t-att-value="opt[0]"
+                                            t-att-selected="isSelectionOptionSelected(column, opt)">
+                                        <t t-esc="opt[1]"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </t>
+                        <t t-elif="searchType === 'boolean'">
+                            <select class="o_input form-select form-select-sm o_list_column_search_select"
+                                    t-att-value="getColumnSearchValue(column)"
+                                    t-att-aria-label="column.label or column.name"
+                                    t-on-change="(ev) => this.onColumnSearchChange(column, ev)"
+                                    t-on-keydown.stop="() => {}">
+                                <option value="" t-att-selected="!getColumnSearchValue(column)">All</option>
+                                <option value="true" t-att-selected="getColumnSearchValue(column) === 'true'">Yes</option>
+                                <option value="false" t-att-selected="getColumnSearchValue(column) === 'false'">No</option>
+                            </select>
+                        </t>
+                        <t t-elif="searchType === 'date' or searchType === 'datetime'">
+                            <div class="o_list_column_search_wrapper o_list_column_search_date_wrapper">
+                                <input type="date"
+                                       class="o_input form-control form-control-sm o_list_column_search_input"
+                                       t-att-class="{ 'is-invalid': isColumnSearchInvalid(column) }"
+                                       t-att-value="getColumnSearchValue(column)"
+                                       t-att-aria-label="column.label or column.name"
+                                       t-on-change="(ev) => this.onColumnSearchChange(column, ev)"
+                                       t-on-keydown="(ev) => this.onColumnSearchKeydown(column, ev)"/>
+                                <button t-if="getColumnSearchValue(column)"
+                                        type="button"
+                                        class="btn btn-link btn-sm p-0 o_list_column_search_clear o_list_column_search_clear_inline"
+                                        title="Clear column search"
+                                        aria-label="Clear column search"
+                                        t-on-click.stop="() => this.onClearColumnSearch(column)">
+                                    <i class="fa fa-times" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </t>
+                        <t t-elif="searchType">
+                            <div class="o_list_column_search_wrapper">
+                                <input type="text"
+                                       class="o_input form-control form-control-sm o_list_column_search_input"
+                                       t-att-class="{ 'is-invalid': isColumnSearchInvalid(column), 'has-clear': !!getColumnSearchValue(column) }"
+                                       t-att-value="getColumnSearchValue(column)"
+                                       t-att-placeholder="getColumnSearchPlaceholder(column)"
+                                       t-att-aria-label="column.label or column.name"
+                                       t-on-input="(ev) => this.onColumnSearchInput(column, ev)"
+                                       t-on-keydown="(ev) => this.onColumnSearchKeydown(column, ev)"/>
+                                <button t-if="getColumnSearchValue(column)"
+                                        type="button"
+                                        class="btn btn-link btn-sm p-0 o_list_column_search_clear"
+                                        title="Clear column search"
+                                        aria-label="Clear column search"
+                                        t-on-click.stop="() => this.onClearColumnSearch(column)">
+                                    <i class="fa fa-times" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </t>
+                    </td>
+                </t>
+
+                <td t-if="hasOpenFormViewColumn"
+                    class="o_list_column_search_cell"/>
+                <td t-if="displayOptionalFields"
+                    class="o_list_column_search_cell o_list_column_search_actions text-center align-middle">
+                    <button t-if="hasActiveColumnFilters"
+                            type="button"
+                            class="btn btn-link btn-sm p-0 text-muted o_list_column_search_clear_all"
+                            title="Clear all column searches"
+                            aria-label="Clear all column searches"
+                            t-on-click.stop="onClearAllColumnSearches">
+                        <i class="fa fa-times-circle" aria-hidden="true"/>
+                    </button>
+                </td>
+            </tr>
+        </xpath>
+    </t>
+
+</templates>
